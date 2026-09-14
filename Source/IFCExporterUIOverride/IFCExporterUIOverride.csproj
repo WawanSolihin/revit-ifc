@@ -99,8 +99,9 @@
   </ItemGroup>
   <Import Project=".\IFCExporterUI.props" />
   <PropertyGroup>
-    <PostBuildEvent>$(ProjectDir)CreateAddinFile.bat $(OutDir)$(TargetName).addin $(AssemblyName).dll $(AddinGUID)
-xcopy "$(TargetPath)" "C:\ProgramData\Autodesk\ApplicationPlugins\IFC 2025.bundle\Contents\2025\" /F /R /Y /I</PostBuildEvent>
+    <PostBuildEvent>xcopy "$(TargetPath)" "C:\ProgramData\Autodesk\ApplicationPlugins\IFC 2025.bundle\Contents\2025\" /F /R /Y /I
+xcopy "$(TargetPath)" "$(SolutionDir)Install\Program Files to Install\" /F /R /Y /I
+$(ProjectDir)CreateAddinFile.bat "C:\ProgramData\Autodesk\ApplicationPlugins\IFC 2025.bundle\Contents\2025\$(TargetName).addin" "C:\ProgramData\Autodesk\ApplicationPlugins\IFC 2025.bundle\Contents\2025\$(AssemblyName).dll" $(AddinGUID)</PostBuildEvent>
     <BaseOutputPath>C:\ProgramData\Autodesk\ApplicationPlugins\IFC 2025.bundle\Contents\2025</BaseOutputPath>
     <TargetFramework>net10.0-windows7.0</TargetFramework>
   </PropertyGroup>

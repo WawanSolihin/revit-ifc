@@ -47,4 +47,7 @@
       <HintPath>C:\Program Files\Autodesk\Revit 2025\RevitAPIIFC.dll</HintPath>
     </Reference>
   </ItemGroup>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="xcopy &quot;$(TargetPath)&quot; &quot;C:\ProgramData\Autodesk\ApplicationPlugins\IFC 2025.bundle\Contents\2025\&quot; /F /R /Y /I&#xD;&#xA;xcopy &quot;$(TargetPath)&quot; &quot;$(SolutionDir)Install\Program Files to Install\&quot; /F /R /Y /I" />
+  </Target>
 </Project>
